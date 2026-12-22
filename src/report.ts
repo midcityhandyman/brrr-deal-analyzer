@@ -4,8 +4,9 @@ import type { DealResult } from "./types.js";
 // Plain text rendering used by the demo. The UI renders the same result object as HTML.
 
 export function money(value: number): string {
-  const sign = value < 0 ? "-" : "";
-  const whole = Math.round(Math.abs(value)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const rounded = Math.round(Math.abs(value));
+  const sign = value < 0 && rounded !== 0 ? "-" : "";
+  const whole = rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return `${sign}$${whole}`;
 }
 

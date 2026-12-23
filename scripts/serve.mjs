@@ -14,7 +14,13 @@ const types = {
 };
 
 function resolvePath(urlPath) {
-  const clean = normalize(decodeURIComponent(urlPath.split("?")[0])).replace(/^([/\\])+/, "");
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPath.split("?")[0]);
+  } catch {
+    return null;
+  }
+  const clean = normalize(decoded).replace(/^([/\\])+/, "");
   const relative = clean === "" || clean === "." ? "index.html" : clean;
   const base = relative.startsWith("dist" + sep) ? root : join(root, "web");
   const full = resolve(base, relative);
